@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>仿淘宝首页 - 购物天堂</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        /* 顶部导航 */
+        .top-nav {
+            background: #fff;
+            height: 32px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .top-nav-content {
+            width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+            padding: 0 10px;
+        }
+
+        .top-nav-left, .top-nav-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .top-nav a {
+            color: #6c6c6c;
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+        .top-nav a:hover {
+            color: #ff5000;
+        }
+
+        .location {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        /* 搜索区域 */
+        .search-section {
+            background: #fff;
+            padding: 20px 0 30px;
+        }
+
+        .search-content {
+            width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 80px;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            color: #ff5000;
+            cursor: pointer;
+        }
+
+        .search-box {
+            display: flex;
+            flex: 1;
+            max-width: 700px;
+        }
+
+        .search-input {
+            flex: 1;
+            height: 40px;
+            border: 2px solid #ff5000;
+            border-right: none;
+            padding: 0 15px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .search-btn {
+            width: 100px;
+            height: 40px;
+            background: #ff5000;
+            border: none;
+            color: #fff;
+            font-size: 18px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .search-btn:hover {
+            background: #e60000;
+        }
+
+        /* 主导航 */
+        .main-nav {
+            background: #fff;
+            border-bottom: 2px solid #ff5000;
+        }
+
+        .main-nav-content {
+            width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            padding: 0 10px;
+        }
+
+        .nav-item {
+            padding: 12px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .nav-item:hover {
+            color: #ff5000;
+        }
+
+        .nav-item.active {
+            color: #ff5000;
+        }
+
+        /* 主体内容 */
+        .main-content {
+            width: 1200px;
+            margin: 20px auto;
+            display: flex;
+            gap: 10px;
+        }
+
+        /* 左侧分类 */
+        .category-sidebar {
+            width: 200px;
+            background: #fff;
+            padding: 10px 0;
+        }
+
+        .category-title {
+            padding: 10px 15px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+            border-bottom: 1px solid #eee;
+        }
+
+        .category-item {
+            padding: 12px 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .category-item:hover {
+            background: #fff5f0;
+        }
+
+        .category-item:hover .category-link {
+            color: #ff5000;
+        }
+
+        .category-icon {
+            width: 20px;
+            height: 20px;
+            background: #ff5000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .category-link {
+            color: #333;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        /* 中间轮播图 */
+        .banner-section {
+            flex: 1;
+        }
+
+        .banner-carousel {
+            width: 520px;
+            height: 280px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff5000 100%);
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+        }
+
+        .carousel-slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+        }
+
+        .carousel-text {
+            color: #fff;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .carousel-dots {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+        }
+
+        .carousel-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+        }
+
+        .carousel-dot.active {
+            background: #fff;
+            width: 20px;
+            border-radius: 4px;
+        }
+
+        /* 右侧功能区 */
+        .right-panel {
+            width: 250px;
+            background: #fff;
+            padding: 15px;
+        }
+
+        .user-info {
+            text-align: center;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .user-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 24px;
+        }
+
+        .user-name {
+            font-size: 14px;
+            color: #333;
+        }
+
+        .panel-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+            padding: 15px 0 10px;
+        }
+
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .quick-link {
+            text-align: center;
+            cursor: pointer;
+            padding: 10px 5px;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .quick-link:hover {
+            background: #fff5f0;
+        }
+
+        .quick-link-icon {
+            width: 32px;
+            height: 32px;
+            background: #ff5000;
+            border-radius: 8px;
+            margin: 0 auto 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 14px;
+        }
+
+        .quick-link-text {
+            font-size: 12px;
+            color: #666;
+        }
+
+        /* 商品网格 */
+        .products-section {
+            width: 1200px;
+            margin: 20px auto;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            padding: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: #ff5000;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+        }
+
+        .product-card {
+            background: #fff;
+            border-radius: 4px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 48px;
+        }
+
+        .product-info {
+            padding: 10px;
+        }
+
+        .product-title {
+            font-size: 14px;
+            color: #333;
+            line-height: 1.4;
+            height: 40px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .product-price {
+            display: flex;
+            align-items: baseline;
+            gap: 5px;
+        }
+
+        .price-symbol {
+            font-size: 12px;
+            color: #ff5000;
+        }
+
+        .price-value {
+            font-size: 20px;
+            font-weight: bold;
+            color: #ff5000;
+        }
+
+        .product-sales {
+            font-size: 12px;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        /* 底部 */
+        .footer {
+            background: #fff;
+            padding: 30px 0;
+            margin-top: 30px;
+        }
+
+        .footer-content {
+            width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+
+        .footer-link {
+            color: #666;
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+        .footer-link:hover {
+            color: #ff5000;
+        }
+
+        .footer-copyright {
+            font-size: 12px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <div class="top-nav">
+        <div class="top-nav-content">
+            <div class="top-nav-left">
+                <div class="location">
+                    <span>📍</span>
+                    <span>北京</span>
+                </div>
+                <a href="#">亲，请登录</a>
+                <a href="#">免费注册</a>
+            </div>
+            <div class="top-nav-right">
+                <a href="#">我的订单</a>
+                <a href="#">购物车</a>
+                <a href="#">收藏夹</a>
+                <a href="#">免费开店</a>
+                <a href="#">千牛工作台</a>
+                <a href="#">帮助中心</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 搜索区域 -->
+    <div class="search-section">
+        <div class="search-content">
+            <div class="logo">🛒 淘宝优选</div>
+            <div class="search-box">
+                <input type="text" class="search-input" placeholder="搜索商品、品牌、店铺">
+                <button class="search-btn">搜索</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主导航 -->
+    <div class="main-nav">
+        <div class="main-nav-content">
+            <div class="nav-item active">首页</div>
+            <div class="nav-item">天猫</div>
+            <div class="nav-item">淘宝</div>
+            <div class="nav-item">聚划算</div>
+            <div class="nav-item">天猫超市</div>
+            <div class="nav-item">淘抢购</div>
+            <div class="nav-item">电器城</div>
+            <div class="nav-item">淘宝心选</div>
+            <div class="nav-item">海外</div>
+            <div class="nav-item">阿里旅行</div>
+        </div>
+    </div>
+
+    <!-- 主体内容 -->
+    <div class="main-content">
+        <!-- 左侧分类 -->
+        <div class="category-sidebar">
+            <div class="category-title">商品分类</div>
+            <div class="category-item">
+                <div class="category-icon">服</div>
+                <a href="#" class="category-link">服装内衣</a>
+            </div>
+            <div class="category-item">
+                <div class="category-icon">鞋</div>
+                <a href="#" class="category-link">鞋靴箱包</a>
+            </div>
+            <div class="category-item">
+                <div class="category-icon">美</div>
+                <a href="#" class="category-link">美妆个护</a>
+            </div>
+            <div class="category-item">
+                <div class="category-icon">数</div>
+                <a href="#" class="category-link">数码手机</a>
+            </div>
+            <div class="category-item">
+                <div class="category-icon">家</div>
+                <a href="#" class="category-link">家居家装</a>
+            </div>
+            <div class="category-item">
+                <div class="category-icon">食</div>
+                <a href="#" class="category-link">食品生鲜</a>
+            </div>
+            <div class="category-item">
+                <div class="category-icon">母</div>
+                <a href="#" class="category-link">母婴玩具</a>
+            </div>
+            <div class="category-item">
+                <div class="category-icon">运</div>
+                <a href="#" class="category-link">运动户外</a>
+            </div>
+            <div class="category-item">
+                <div class="category-icon">图</div>
+                <a href="#" class="category-link">图书音像</a>
+            </div>
+        </div>
+
+        <!-- 中间轮播图 -->
+        <div class="banner-section">
+            <div class="banner-carousel">
+                <div class="carousel-slide active">
+                    <div class="carousel-text">🎉 春季大促</div>
+                </div>
+                <div class="carousel-slide">
+                    <div class="carousel-text">🔥 热门商品</div>
+                </div>
+                <div class="carousel-slide">
+                    <div class="carousel-text">💰 限时特惠</div>
+                </div>
+                <div class="carousel-dots">
+                    <div class="carousel-dot active"></div>
+                    <div class="carousel-dot"></div>
+                    <div class="carousel-dot"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 右侧功能区 -->
+        <div class="right-panel">
+            <div class="user-info">
+                <div class="user-avatar">👤</div>
+                <div class="user-name">Hi, 你好</div>
+            </div>
+            <div class="panel-title">我的快捷功能</div>
+            <div class="quick-links">
+                <div class="quick-link">
+                    <div class="quick-link-icon">📦</div>
+                    <div class="quick-link-text">待收货</div>
+                </div>
+                <div class="quick-link">
+                    <div class="quick-link-icon">💬</div>
+                    <div class="quick-link-text">待评价</div>
+                </div>
+                <div class="quick-link">
+                    <div class="quick-link-icon">❤️</div>
+                    <div class="quick-link-text">收藏</div>
+                </div>
+                <div class="quick-link">
+                    <div class="quick-link-icon">👀</div>
+                    <div class="quick-link-text">足迹</div>
+                </div>
+                <div class="quick-link">
+                    <div class="quick-link-icon">💰</div>
+                    <div class="quick-link-text">优惠券</div>
+                </div>
+                <div class="quick-link">
+                    <div class="quick-link-icon">🏠</div>
+                    <div class="quick-link-text">店铺</div>
+                </div>
+                <div class="quick-link">
+                    <div class="quick-link-icon">⏰</div>
+                    <div class="quick-link-text">提醒</div>
+                </div>
+                <div class="quick-link">
+                    <div class="quick-link-icon">⚙️</div>
+                    <div class="quick-link-text">设置</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 商品网格 -->
+    <div class="products-section">
+        <div class="section-title">热门推荐</div>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-image">👗</div>
+                <div class="product-info">
+                    <div class="product-title">2024春季新款时尚连衣裙女装修身显瘦气质</div>
+                    <div class="product-price">
+                        <span class="price-symbol">¥</span>
+                        <span class="price-value">129.00</span>
+                    </div>
+                    <div class="product-sales">销量 1000+</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">👟</div>
+                <div class="product-info">
+                    <div class="product-title">运动鞋男鞋2024春季新款透气休闲跑步鞋</div>
+                    <div class="product-price">
+                        <span class="price-symbol">¥</span>
+                        <span class="price-value">199.00</span>
+                    </div>
+                    <div class="product-sales">销量 800+</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">📱</div>
+                <div class="product-info">
+                    <div class="product-title">Apple iPhone 15 Pro Max 256GB 钛金属</div>
+                    <div class="product-price">
+                        <span class="price-symbol">¥</span>
+                        <span class="price-value">8999.00</span>
+                    </div>
+                    <div class="product-sales">销量 5000+</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">💻</div>
+                <div class="product-info">
+                    <div class="product-title">联想ThinkPad X1 Carbon 14英寸轻薄笔记本</div>
+                    <div class="product-price">
+                        <span class="price-symbol">¥</span>
+                        <span class="price-value">6999.00</span>
+                    </div>
+                    <div class="product-sales">销量 300+</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">👜</div>
+                <div class="product-info">
+                    <div class="product-title">轻奢品牌包包女包2024新款单肩斜挎包</div>
+                    <div class="product-price">
+                        <span class="price-symbol">¥</span>
+                        <span class="price-value">399.00</span>
+                    </div>
+                    <div class="product-sales">销量 2000+</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🧴</div>
+                <div class="product-info">
+                    <div class="product-title">SK-II神仙水精华液230ml护肤品套装</div>
+                    <div class="product-price">
+                        <span class="price-symbol">¥</span>
+                        <span class="price-value">1590.00</span>
+                    </div>
+                    <div class="product-sales">销量 10000+</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">⌚</div>
+                <div class="product-info">
+                    <div class="product-title">Apple Watch Series 9 GPS 45mm 智能手表</div>
+                    <div class="product-price">
+                        <span class="price-symbol">¥</span>
+                        <span class="price-value">3199.00</span>
+                    </div>
+                    <div class="product-sales">销量 8000+</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🎧</div>
+                <div class="product-info">
+                    <div class="product-title">AirPods Pro (第二代) 无线蓝牙耳机</div>
+                    <div class="product-price">
+                        <span class="price-symbol">¥</span>
+                        <span class="price-value">1899.00</span>
+                    </div>
+                    <div class="product-sales">销量 50000+</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">📷</div>
+                <div class="product-info">
+                    <div class="product-title">索尼Sony A7M4 全画幅微单相机 机身</div>
+                    <div class="product-price">
+                        <span class="price-symbol">¥</span>
+                        <span class="price-value">16999.00</span>
+                    </div>
+                    <div class="product-sales">销量 200+</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🛋️</div>
+                <div class="product-info">
+                    <div class="product-title">北欧简约布艺沙发客厅组合小户型家具</div>
+                    <div class="product-price">
+                        <span class="price-symbol">¥</span>
+                        <span class="price-value">2580.00</span>
+                    </div>
+                    <div class="product-sales">销量 500+</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部 -->
+    <div class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#" class="footer-link">关于淘宝</a>
+                <a href="#" class="footer-link">合作伙伴</a>
+                <a href="#" class="footer-link">营销中心</a>
+                <a href="#" class="footer-link">联系客服</a>
+                <a href="#" class="footer-link">开放平台</a>
+                <a href="#" class="footer-link">诚征英才</a>
+                <a href="#" class="footer-link">隐私政策</a>
+            </div>
+            <div class="footer-copyright">
+                © 2024 淘宝优选 Taobao.com 版权所有
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 轮播图自动切换
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const dots = document.querySelectorAll('.carousel-dot');
+
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            slides[index].classList.add('active');
+            dots[index].classList.add('active');
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        // 点击切换
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                currentSlide = index;
+                showSlide(currentSlide);
+            });
+        });
+
+        // 自动轮播
+        setInterval(nextSlide, 3000);
+
+        // 导航点击效果
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // 分类点击效果
+        document.querySelectorAll('.category-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('该分类功能开发中...');
+            });
+        });
+
+        // 快捷功能点击
+        document.querySelectorAll('.quick-link').forEach(link => {
+            link.addEventListener('click', function() {
+                alert('该功能开发中...');
+            });
+        });
+
+        // 商品卡片点击
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.addEventListener('click', function() {
+                alert('商品详情页开发中...');
+            });
+        });
+
+        // 搜索按钮
+        document.querySelector('.search-btn').addEventListener('click', function() {
+            const keyword = document.querySelector('.search-input').value;
+            if (keyword.trim()) {
+                alert('搜索: ' + keyword);
+            } else {
+                alert('请输入搜索关键词');
+            }
+        });
+    </script>
+</body>
+</html>
